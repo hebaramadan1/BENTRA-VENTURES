@@ -22,7 +22,7 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({ onOpenQuoteModal
   };
 
   return (
-    <aside aria-label="Quick contact and support options" className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <aside aria-label="Quick contact and support options" className="fixed bottom-5 right-5 z-40 hidden flex-col lg:flex items-end gap-3">
       
       {/* Scroll to Top */}
       {showScrollTop && (
@@ -49,7 +49,7 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({ onOpenQuoteModal
           
           {/* Schedule Site Visit / Service Call Button */}
           <button
-            onClick={() => onOpenQuoteModal('construction-services')}
+            onClick={() => onOpenQuoteModal('realty-infrastructure')}
             className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs shadow-md transition-transform active:scale-95 cursor-pointer"
           >
             <CalendarClock className="w-4 h-4 text-amber-400" />

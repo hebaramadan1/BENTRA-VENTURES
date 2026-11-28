@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { API_BASE } from '../config/api';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   X, 
   CheckCircle2, 
@@ -19,14 +19,12 @@ import {
 import { SITE_CONFIG } from '../config/site';
 
 interface QuoteModalProps {
-  isOpen: boolean;
   onClose: () => void;
   initialVertical?: string;
   initialDetails?: string;
 }
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({
-  isOpen,
   onClose,
   initialVertical = 'realty-infrastructure',
   initialDetails = ''
@@ -43,7 +41,17 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [leadRef, setLeadRef] = useState('');
 
-  if (!isOpen) return null;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
+  const closeDialog = () => {
+    dialogRef.current?.close();
+    onClose();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,13 +66,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
     setIsSubmitting(true);
 
-    const apiUrl = import.meta.env.VITE_API_URL || 
-      (typeof window !== 'undefined' && window.location.hostname === 'localhost' 
-        ? 'http://localhost:5000' 
-        : 'https://bentra-ventures.onrender.com');
 
     try {
-      const res = await fetch(`${apiUrl}/api/leads`, {
+      const res = await fetch(`${API_BASE}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -79,53 +83,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         })
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.leadId) {
-          setLeadRef(data.leadId);
-          setIsSuccess(true);
-          return;
-        }
+      const result = await res.json();
+      if (!res.ok || !result.success || !result.leadId) {
+        setErrorMessage('Unable to submit your inquiry. Please try again or call +91 90652 96294.');
+        return;
       }
-    } catch (err: any) {
-      console.warn('Backend API unreachable, saving lead directly to Supabase:', err);
-    }
-
-    // Direct Supabase Fallback ensuring zero lost leads in production
-    try {
-      const fallbackId = 'BV-' + Math.floor(100000 + Math.random() * 900000);
-      const { data, error } = await supabase.from('leads').insert({
-        id: fallbackId,
-        full_name: fullName,
-        phone: phoneClean,
-        email: email || null,
-        vertical: selectedVertical,
-        type: 'quote',
-        location_name: locationName,
-        details: details || null
-      }).select();
-
-      if (!error && data && data.length > 0) {
-        setLeadRef(data[0].id || fallbackId);
-        setIsSuccess(true);
-      } else {
-        setErrorMessage('Unable to submit inquiry. Please call +91 90652 96294 or WhatsApp our Patna desk.');
-      }
+      setLeadRef(result.leadId);
+      setIsSuccess(true);
     } catch {
-      setErrorMessage('Network error. Please call +91 90652 96294 or WhatsApp our Patna desk.');
+      setErrorMessage('Unable to connect. Please try again or call +91 90652 96294.');
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleReset = () => {
-    setIsSuccess(false);
-    setErrorMessage(null);
-    setFullName('');
-    setPhone('');
-    setEmail('');
-    setDetails('');
-    onClose();
   };
 
   const verticalsConfig = [
@@ -135,18 +104,24 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     { id: 'events-hospitality', name: 'Events & Luxury Hospitality', icon: PartyPopper, color: '#DB2777' },
     { id: 'manpower-staffing', name: 'Security Guards & Staffing', icon: Users, color: '#2563EB' },
     { id: 'solar-renewable-energy', name: 'Solar Rooftop & Clean Energy', icon: Sun, color: '#D97706' },
+    { id: 'healthcare-wellness', name: 'Healthcare & Pharma', icon: ShieldCheck, color: '#0F766E' },
     { id: 'fmcg-beverages', name: 'Fresh FMCG & Food Processing', icon: ShoppingBag, color: '#059669' }
   ];
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="quote-title"
+      className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl backdrop:bg-slate-950/70"
+      onCancel={(event) => {
+        event.preventDefault();
+        closeDialog();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closeDialog();
+      }}
     >
-      <div 
-        className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="flex max-h-[92dvh] flex-col">
         {/* Header Strip */}
         <div className="p-5 sm:p-6 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-3">
@@ -154,8 +129,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-bold text-lg text-white font-['Outfit']">
-                Brentra Central Inquiry & Consultation Desk
+              <h2 id="quote-title" className="font-bold text-lg text-white font-['Outfit']">
+                Request a quote
               </h2>
               <p className="text-xs text-slate-400">
                 {SITE_CONFIG.headquarters.address}, Patna – {SITE_CONFIG.headquarters.pincode}
@@ -163,7 +138,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             </div>
           </div>
           <button
-            onClick={onClose}
+            onClick={closeDialog}
             className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             aria-label="Close modal"
           >
@@ -200,7 +175,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <MessageSquare className="w-4 h-4" /> Message Desk on WhatsApp
                 </a>
                 <button
-                  onClick={handleReset}
+                  onClick={closeDialog}
                   className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors"
                 >
                   Close & Continue
@@ -212,7 +187,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               
               {/* Error Alert Box (if server rejected) */}
               {errorMessage && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3">
+                <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-semibold">{errorMessage}</p>
@@ -232,9 +207,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
               {/* Vertical Selector */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  1. Select Target Service Vertical
-                </label>
+                <p className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Choose a service
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {verticalsConfig.map((item) => {
                     const isCurrent = selectedVertical === item.id;
@@ -243,6 +218,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                       <button
                         type="button"
                         key={item.id}
+                        aria-pressed={isCurrent}
                         onClick={() => setSelectedVertical(item.id)}
                         className={`p-2.5 rounded-xl text-left border text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                           isCurrent 
@@ -251,7 +227,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                         }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" style={{ color: item.color }} />
-                        <span className="truncate">{item.name}</span>
+                        <span className="min-w-0">{item.name}</span>
                       </button>
                     );
                   })}
@@ -286,12 +262,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               {/* Contact Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="quote-fullName" className="block text-xs font-bold text-slate-700 mb-1">
                     Your Full Name *
                   </label>
                   <input
                     type="text"
                     required
+                    id="quote-fullName"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Ramesh Chandra"
@@ -299,12 +276,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="quote-phone" className="block text-xs font-bold text-slate-700 mb-1">
                     Mobile Phone Number *
                   </label>
                   <input
                     type="tel"
                     required
+                    id="quote-phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. 9065296294"
@@ -315,11 +293,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="quote-email" className="block text-xs font-bold text-slate-700 mb-1">
                     Email Address (Optional)
                   </label>
                   <input
                     type="email"
+                    id="quote-email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. client@company.com"
@@ -327,11 +306,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="quote-locationName" className="block text-xs font-bold text-slate-700 mb-1">
                     Project Location / PIN
                   </label>
                   <input
                     type="text"
+                    id="quote-locationName"
                     value={locationName}
                     onChange={(e) => setLocationName(e.target.value)}
                     placeholder="e.g. Boring Road, Patna – 800001"
@@ -341,11 +321,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label htmlFor="quote-details" className="block text-xs font-bold text-slate-700 mb-1">
                   Specific Project Requirements & Scope
                 </label>
                 <textarea
                   rows={3}
+                  id="quote-details"
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="Describe your scope, plot size, floor plan requirements, or preferred start dates..."
@@ -362,12 +343,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   {isSubmitting ? (
                     <>
                       <div className="w-4 h-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
-                      <span>Transmitting to Patna Dispatch...</span>
+                      <span>Sending…</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Submit Official Consultation Request</span>
+                      <span>Send request</span>
                     </>
                   )}
                 </button>
@@ -380,7 +361,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
 

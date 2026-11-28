@@ -6,7 +6,7 @@ export const DirectorsQuad: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>(DIRECTORS[0].id);
 
   return (
-    <section id="directors" className="py-20 bg-white border-b border-slate-200 relative overflow-hidden">
+    <section id="directors" className="scroll-mt-24 py-20 bg-white border-b border-slate-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

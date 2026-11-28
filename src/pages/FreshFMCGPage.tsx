@@ -90,7 +90,7 @@ export const FreshFMCGPage: React.FC<FreshFMCGPageProps> = ({ onOpenQuoteModal }
               <Download className="w-4 h-4 text-emerald-600" /> Daily Patna Wholesale Rate Card
             </a>
             <button
-              onClick={() => onOpenQuoteModal('fresh-fmcg')}
+              onClick={() => onOpenQuoteModal('fmcg-beverages')}
               className="px-5 py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs uppercase tracking-wider border border-emerald-200 transition-colors cursor-pointer"
             >
               Inquire Corporate Supply AMC
@@ -262,7 +262,7 @@ export const FreshFMCGPage: React.FC<FreshFMCGPageProps> = ({ onOpenQuoteModal }
                   <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="text-emerald-800 font-bold">{cat.stats}</span>
                     <button
-                      onClick={() => onOpenQuoteModal('fresh-fmcg')}
+                      onClick={() => onOpenQuoteModal('fmcg-beverages')}
                       className="text-slate-500 hover:text-black font-semibold cursor-pointer"
                     >
                       Inquire →

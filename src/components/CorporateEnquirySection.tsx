@@ -1,3 +1,4 @@
+import { API_BASE } from '../config/api';
 import React, { useState } from 'react';
 import { 
   Send, 
@@ -11,7 +12,6 @@ import {
   MessageSquare,
   ShieldCheck 
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 import { SITE_CONFIG } from '../config/site';
 
 const VERTICAL_OPTIONS = [
@@ -67,12 +67,6 @@ export const CorporateEnquirySection: React.FC = () => {
 
     setIsSubmitting(true);
     const cleanPhone = formData.phone.replace(/\D/g, '');
-    const fallbackId = 'BV-' + Math.floor(100000 + Math.random() * 900000);
-    const API_BASE = import.meta.env.VITE_API_URL || 'https://bentra-ventures.onrender.com';
-
-    let success = false;
-
-    // 1. Try Backend API
     try {
       const res = await fetch(`${API_BASE}/api/leads`, {
         method: 'POST',
@@ -88,41 +82,17 @@ export const CorporateEnquirySection: React.FC = () => {
         }),
       });
 
-      if (res.ok) {
-        const json = await res.json();
-        setLeadRef(json.data?.id || fallbackId);
-        success = true;
+      const result = await res.json();
+      if (!res.ok || !result.success || !result.leadId) {
+        setErrorMessage('Unable to send your enquiry. Please try again or call +91 90652 96294.');
+        return;
       }
+      setLeadRef(result.leadId);
     } catch {
-      // Backend unavailable, fallback to direct Supabase
+      setErrorMessage('Unable to connect. Please try again or contact us by phone or WhatsApp.');
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // 2. Direct Supabase Fallback
-    if (!success) {
-      try {
-        const { data, error } = await supabase.from('leads').insert({
-          id: fallbackId,
-          full_name: formData.name.trim(),
-          phone: cleanPhone,
-          email: formData.email.trim() || null,
-          vertical: formData.vertical,
-          type: 'contact',
-          location_name: 'Patna Corporate Desk',
-          details: formData.message.trim(),
-        }).select();
-
-        if (!error && data && data.length > 0) {
-          setLeadRef(data[0].id || fallbackId);
-          success = true;
-        } else {
-          setErrorMessage('Unable to log your enquiry right now. Please call our Patna helpline directly at +91 90652 96294.');
-        }
-      } catch {
-        setErrorMessage('Network connection issue. Please connect with our team directly via phone or WhatsApp.');
-      }
-    }
-
-    setIsSubmitting(false);
   };
 
   const handleReset = () => {

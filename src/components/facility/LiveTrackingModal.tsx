@@ -1,3 +1,4 @@
+import { API_BASE } from '../../config/api';
 import React, { useState, useEffect } from 'react';
 import { 
   X, 
@@ -76,11 +77,10 @@ export const LiveTrackingModal: React.FC<LiveTrackingModalProps> = ({
     if (!liveBooking.id || !liveBooking.customer.phone) return;
     setIsRefreshing(true);
 
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
     const cleanPhone = liveBooking.customer.phone.replace(/\D/g, '').slice(-10);
 
     try {
-      const res = await fetch(`${apiUrl}/api/track/${liveBooking.id}?phone=${cleanPhone}`);
+      const res = await fetch(`${API_BASE}/api/track/${liveBooking.id}?phone=${cleanPhone}`);
       const data = await res.json();
       if (res.ok && data.success && data.booking) {
         setLiveBooking(prev => {

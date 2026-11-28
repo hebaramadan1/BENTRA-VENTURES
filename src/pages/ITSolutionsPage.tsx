@@ -148,15 +148,15 @@ export const ITSolutionsPage: React.FC<ITSolutionsPageProps> = ({ onOpenQuoteMod
   };
 
   const generateWhatsAppUrl = () => {
-    const text = `*BRENTRA IT SOLUTIONS ENQUIRY*%0A` +
-      `--------------------------------%0A` +
-      `*Name:* ${itName || 'Client'}%0A` +
-      `*Phone:* ${itPhone || 'Not provided'}%0A` +
-      `*Company:* ${itCompany || 'Individual / Business'}%0A` +
-      `*Service Required:* ${itProjectType}%0A` +
-      `*Budget:* ${itBudget}%0A` +
-      `*Requirements:* ${encodeURIComponent(itRequirements || 'Please share a quotation and timeline.')}`;
-    return `https://wa.me/919142144940?text=${text}`;
+    const text = `*BRENTRA IT SOLUTIONS ENQUIRY*\n` +
+      `--------------------------------\n` +
+      `*Name:* ${itName || 'Client'}\n` +
+      `*Phone:* ${itPhone || 'Not provided'}\n` +
+      `*Company:* ${itCompany || 'Individual / Business'}\n` +
+      `*Service Required:* ${itProjectType}\n` +
+      `*Budget:* ${itBudget}\n` +
+      `*Requirements:* ${itRequirements || 'Please share a quotation and timeline.'}`;
+    return `https://wa.me/919142144940?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -447,10 +447,8 @@ export const ITSolutionsPage: React.FC<ITSolutionsPageProps> = ({ onOpenQuoteMod
             {itSubmitted ? (
               <div className="p-8 text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-heading font-bold text-xl text-slate-900">Enquiry Received!</h3>
-                <p className="text-xs text-slate-600">
-                  Thank you, <strong className="text-slate-900">{itName}</strong>. Our IT project lead will contact you on <strong className="text-slate-900">{itPhone}</strong> with technical architecture details and milestone timeline.
-                </p>
+                <h3 className="font-heading font-bold text-xl text-slate-900">Your message is ready</h3>
+                <p className="text-xs text-slate-600">Open WhatsApp and send the prepared message to share your details with our team.</p>
                 <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                   <a
                     href={generateWhatsAppUrl()}
@@ -458,13 +456,12 @@ export const ITSolutionsPage: React.FC<ITSolutionsPageProps> = ({ onOpenQuoteMod
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
                   >
-                    <MessageSquare className="w-4 h-4" /> Open in WhatsApp
+                    <MessageSquare className="w-4 h-4" /> Open WhatsApp
                   </a>
                   <button
                     onClick={() => setItSubmitted(false)}
                     className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs"
-                  >
-                    Send Another Enquiry
+                  > Edit details
                   </button>
                 </div>
               </div>
@@ -581,7 +578,7 @@ export const ITSolutionsPage: React.FC<ITSolutionsPageProps> = ({ onOpenQuoteMod
                     className="flex-1 py-3.5 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <FileCheck2 className="w-4 h-4 text-cyan-400" />
-                    <span>Submit IT Project Request</span>
+                    <span>Prepare WhatsApp message</span>
                   </button>
 
                   <a

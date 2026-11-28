@@ -88,16 +88,16 @@ export const ManpowerServicesPage: React.FC<ManpowerServicesPageProps> = ({ onOp
   };
 
   const generateWhatsAppUrl = () => {
-    const text = `*BRENTRA MANPOWER ENQUIRY*%0A` +
-      `--------------------------------%0A` +
-      `*Name:* ${clientName || 'Client'}%0A` +
-      `*Phone:* ${clientPhone || 'Not provided'}%0A` +
-      `*Site Location:* ${siteLocation || 'Patna/Bihar'}%0A` +
-      `*Category Required:* ${staffCategory}%0A` +
-      `*Number of Staff:* ${numWorkers}%0A` +
-      `*Shift:* ${shiftReq}%0A` +
-      `*Notes:* ${encodeURIComponent(additionalRequirements || 'Need manpower deployment quotation.')}`;
-    return `https://wa.me/919142144940?text=${text}`;
+    const text = `*BRENTRA MANPOWER ENQUIRY*\n` +
+      `--------------------------------\n` +
+      `*Name:* ${clientName || 'Client'}\n` +
+      `*Phone:* ${clientPhone || 'Not provided'}\n` +
+      `*Site Location:* ${siteLocation || 'Patna/Bihar'}\n` +
+      `*Category Required:* ${staffCategory}\n` +
+      `*Number of Staff:* ${numWorkers}\n` +
+      `*Shift:* ${shiftReq}\n` +
+      `*Notes:* ${additionalRequirements || 'Need manpower deployment quotation.'}`;
+    return `https://wa.me/919142144940?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -340,10 +340,8 @@ export const ManpowerServicesPage: React.FC<ManpowerServicesPageProps> = ({ onOp
             {enquirySubmitted ? (
               <div className="p-8 text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-heading font-bold text-xl text-slate-900">Requirement Registered!</h3>
-                <p className="text-xs text-slate-600">
-                  Thank you, <strong className="text-slate-900">{clientName}</strong>. A quote for <strong className="text-slate-900">{numWorkers}x {staffCategory}</strong> at <strong className="text-slate-900">{siteLocation}</strong> has been assigned to our operations team. We will call you on <strong className="text-slate-900">{clientPhone}</strong>.
-                </p>
+                <h3 className="font-heading font-bold text-xl text-slate-900">Your message is ready</h3>
+                <p className="text-xs text-slate-600">Open WhatsApp and send the prepared message to share your details with our team.</p>
                 <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                   <a
                     href={generateWhatsAppUrl()}
@@ -351,13 +349,12 @@ export const ManpowerServicesPage: React.FC<ManpowerServicesPageProps> = ({ onOp
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
                   >
-                    <MessageSquare className="w-4 h-4" /> Open in WhatsApp
+                    <MessageSquare className="w-4 h-4" /> Open WhatsApp
                   </a>
                   <button
                     onClick={() => setEnquirySubmitted(false)}
                     className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs"
-                  >
-                    Submit Another Request
+                  > Edit details
                   </button>
                 </div>
               </div>
@@ -467,7 +464,7 @@ export const ManpowerServicesPage: React.FC<ManpowerServicesPageProps> = ({ onOp
                     className="flex-1 py-3.5 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <FileCheck2 className="w-4 h-4 text-cyan-400" />
-                    <span>Submit Manpower Request</span>
+                    <span>Prepare WhatsApp message</span>
                   </button>
 
                   <a

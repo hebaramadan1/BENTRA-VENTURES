@@ -222,7 +222,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <span className="text-xs font-bold text-pink-700 uppercase tracking-widest px-3 py-1 rounded-full bg-pink-50 border border-pink-200">
-            Guaranteed Date Reservation
+            Request an event date
           </span>
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0A192F]">
             Book Your Event & Request Turnkey Blueprints
@@ -280,7 +280,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
                 Inquiry Ref: {submittedInquiry.id}
               </span>
               <h3 className="font-heading font-extrabold text-2xl text-[#0A192F]">
-                Event Reservation Tentatively Registered!
+                Event enquiry sent
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
                 Thank you, <strong className="text-slate-900">{submittedInquiry.clientName}</strong>. Our Patna Central Operations Desk has received your request for <strong className="text-slate-900">{submittedInquiry.eventType}</strong> on <strong className="text-slate-900">{submittedInquiry.eventDate}</strong> with <strong className="text-slate-900">{submittedInquiry.estimatedGuests} guests</strong>.
@@ -303,7 +303,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">FSSAI Tasting Menu:</span>
-                <span className="font-bold text-emerald-600">Reserved For Host Family</span>
+                <span className="font-bold text-emerald-600">Requested</span>
               </div>
             </div>
 
@@ -324,7 +324,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
                 className="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reserve Another Date</span>
+                <span>Start another enquiry</span>
               </button>
             </div>
 
@@ -583,11 +583,11 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
                     className="w-full sm:flex-1 py-3.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isSubmitting ? (
-                      <span>Logging Date Reservation...</span>
+                      <span>Sending…</span>
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4 text-amber-300" />
-                        <span>Confirm Reservation & Generate Tasting Menu Quote</span>
+                        <span>Send event enquiry</span>
                       </>
                     )}
                   </button>

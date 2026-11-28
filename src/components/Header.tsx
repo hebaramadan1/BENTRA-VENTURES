@@ -154,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
 
             {/* 3. Director Message */}
             <Link 
-              to="/about#director"
+              to="/about#directors"
               className="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors rounded-lg"
             >
               Director Message
@@ -216,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
                   </Link>
 
                   <Link 
-                    to="/about#director"
+                    to="/about#directors"
                     className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-[#0E2442] hover:bg-slate-50 transition-colors"
                   >
                     <Compass className="w-4 h-4 text-blue-600" />
@@ -279,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => onOpenQuoteModal('bentra-facility')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00A3C4] hover:bg-[#008CA8] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00A3C4] hover:bg-[#008CA8] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
             >
               <span>Book a Service</span>
             </button>

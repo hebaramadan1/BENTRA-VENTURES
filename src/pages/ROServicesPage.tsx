@@ -123,16 +123,16 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
   };
 
   const generateWhatsAppUrl = () => {
-    const text = `*BRENTRA RO SERVICE / AMC BOOKING*%0A` +
-      `--------------------------------%0A` +
-      `*Customer Name:* ${customerName || 'Customer'}%0A` +
-      `*Phone:* ${customerPhone || 'Not provided'}%0A` +
-      `*Address:* ${customerAddress || 'Patna/Bihar'}%0A` +
-      `*Purifier Brand:* ${purifierBrand}%0A` +
-      `*Service Required:* ${serviceType}%0A` +
-      `*Selected Plan:* ${selectedPlan}%0A` +
-      `*Notes:* ${encodeURIComponent(bookingNotes || 'Please send a technician for inspection/AMC booking.')}`;
-    return `https://wa.me/919142144940?text=${text}`;
+    const text = `*BRENTRA RO SERVICE / AMC BOOKING*\n` +
+      `--------------------------------\n` +
+      `*Customer Name:* ${customerName || 'Customer'}\n` +
+      `*Phone:* ${customerPhone || 'Not provided'}\n` +
+      `*Address:* ${customerAddress || 'Patna/Bihar'}\n` +
+      `*Purifier Brand:* ${purifierBrand}\n` +
+      `*Service Required:* ${serviceType}\n` +
+      `*Selected Plan:* ${selectedPlan}\n` +
+      `*Notes:* ${bookingNotes || 'Please send a technician for inspection/AMC booking.'}`;
+    return `https://wa.me/919142144940?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -419,10 +419,8 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
             {bookingSubmitted ? (
               <div className="p-8 text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-heading font-bold text-xl text-slate-900">Service Call Registered!</h3>
-                <p className="text-xs text-slate-600">
-                  Thank you, <strong className="text-slate-900">{customerName}</strong>. A certified technician has been assigned for your <strong className="text-slate-900">{purifierBrand}</strong> at <strong className="text-slate-900">{customerAddress}</strong>. We will confirm arrival on <strong className="text-slate-900">{customerPhone}</strong>.
-                </p>
+                <h3 className="font-heading font-bold text-xl text-slate-900">Your message is ready</h3>
+                <p className="text-xs text-slate-600">Open WhatsApp and send the prepared message to share your details with our team.</p>
                 <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                   <a
                     href={generateWhatsAppUrl()}
@@ -430,13 +428,12 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
                   >
-                    <MessageSquare className="w-4 h-4" /> Open in WhatsApp
+                    <MessageSquare className="w-4 h-4" /> Open WhatsApp
                   </a>
                   <button
                     onClick={() => setBookingSubmitted(false)}
                     className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs"
-                  >
-                    Book Another Purifier
+                  > Edit details
                   </button>
                 </div>
               </div>
@@ -544,7 +541,7 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
                     className="flex-1 py-3.5 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <FileCheck2 className="w-4 h-4 text-cyan-400" />
-                    <span>Confirm Doorstep Booking</span>
+                    <span>Prepare WhatsApp message</span>
                   </button>
 
                   <a

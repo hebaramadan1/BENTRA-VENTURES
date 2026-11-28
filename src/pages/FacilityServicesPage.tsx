@@ -77,43 +77,7 @@ export const FacilityServicesPage: React.FC<FacilityServicesPageProps> = ({ onOp
   // Bookings State
   const [bookings, setBookings] = useState<BookingOrder[]>(() => {
     const saved = localStorage.getItem('brentra_facility_bookings');
-    if (saved) return JSON.parse(saved);
-    
-    // Seed initial mock active order for demo
-    const initialBooking: BookingOrder = {
-      id: 'BF-PAT-92041',
-      createdAt: new Date().toISOString(),
-      customer: {
-        fullName: 'Dr. Alok Verma',
-        phone: '+91 94300 88000',
-        locality: 'Boring Road / Boring Canal Road',
-        flatHouseNo: 'Flat 402, Anand Heights',
-        landmark: 'Near Alankar Jewellers',
-        city: 'Patna',
-        pincode: '800001'
-      },
-      items: [
-        {
-          serviceId: 'srv-ac-foam-jet',
-          serviceName: 'Power Jet AC Deep Cleaning (Split/Window)',
-          price: 599,
-          quantity: 1,
-          addons: [{ id: 'addon-anti-bacterial-spray', name: 'Anti-Mold Sanitization Coating', price: 99 }]
-        }
-      ],
-      slotDate: 'Today',
-      slotTime: '12:00 PM - 02:00 PM (Afternoon)',
-      paymentMethod: 'cash_after_service',
-      paymentStatus: 'pending',
-      subtotal: 698,
-      serviceFee: 29,
-      discount: 0,
-      totalAmount: 727,
-      status: 'on_the_way',
-      technician: MOCK_TECHNICIANS[0],
-      otpCode: '5821'
-    };
-    return [initialBooking];
+    return saved ? JSON.parse(saved) : [];
   });
 
   // Modals state
@@ -832,7 +796,7 @@ export const FacilityServicesPage: React.FC<FacilityServicesPageProps> = ({ onOp
 
       {/* 8. FLOATING STICKY CART BAR (when items in cart) */}
       {totalCartCount > 0 && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-40 bg-[#061426] text-white p-4 rounded-2xl shadow-2xl border border-blue-900/60 flex items-center justify-between animate-slide-up">
+        <div className="fixed bottom-20 left-4 right-4 lg:bottom-4 sm:left-auto sm:right-6 sm:w-96 z-40 bg-[#061426] text-white p-4 rounded-2xl shadow-2xl border border-blue-900/60 flex items-center justify-between animate-slide-up">
           <div>
             <div className="text-[11px] text-blue-300 font-bold uppercase tracking-wider">
               {totalCartCount} Service{totalCartCount > 1 ? 's' : ''} Added
