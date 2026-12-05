@@ -80,13 +80,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQ
             <ArrowRight className="w-4 h-4 text-slate-400" />
           </Link>
 
-          {/* Director Message */}
+          {/* Board of Directors */}
           <Link
-            to="/about#director"
+            to="/about#directors"
             onClick={onClose}
             className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-slate-50 text-sm"
           >
-            <span>Director Message</span>
+            <span>Board of Directors</span>
             <ArrowRight className="w-4 h-4 text-slate-400" />
           </Link>
 
@@ -125,7 +125,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQ
                   <span>Leadership & Vision</span>
                 </Link>
                 <Link
-                  to="/about#director"
+                  to="/about#directors"
                   onClick={onClose}
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 text-slate-700 font-medium"
                 >

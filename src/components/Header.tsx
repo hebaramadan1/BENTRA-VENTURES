@@ -152,12 +152,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
               About Us
             </Link>
 
-            {/* 3. Director Message */}
+            {/* 3. Board of Directors */}
             <Link 
               to="/about#directors"
               className="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors rounded-lg"
             >
-              Director Message
+              Board of Directors
             </Link>
 
             {/* 4. Brentra Facility with bright cyan URBAN pill badge */}
@@ -221,8 +221,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
                   >
                     <Compass className="w-4 h-4 text-blue-600" />
                     <div>
-                      <div>Director's Message</div>
-                      <span className="text-[10px] text-slate-400 font-normal">Strategic roadmap & commitments</span>
+                      <div>Meet the Directors</div>
+                      <span className="text-[10px] text-slate-400 font-normal">Names and roles</span>
                     </div>
                   </Link>
 
