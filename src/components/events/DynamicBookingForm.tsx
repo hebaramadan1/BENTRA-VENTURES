@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../../config/site';
 import React, { useState, useEffect } from 'react';
 import { 
   Calendar, 
@@ -329,7 +330,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
             </div>
 
             <div className="text-[11px] text-slate-400">
-              Direct Helpline: <strong>9065296294</strong> • Preven Vila, Flat 34, New Khajoorbana, Patna – 800006
+              Direct Helpline: <strong>9065296294</strong> • {SITE_CONFIG.headquarters.fullFormatted}
             </div>
           </div>
         ) : (

@@ -157,14 +157,19 @@ export const CorporateEnquirySection: React.FC = () => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <strong className="block text-slate-900 font-semibold">Direct Telephone Line</strong>
+                    <strong className="block text-slate-900 font-semibold">Office phone numbers</strong>
                     <a 
                       href={SITE_CONFIG.contacts.phoneTel} 
                       className="text-[#0E2442] hover:text-[#00A3C4] font-bold text-xs sm:text-sm transition-colors"
                     >
                       {SITE_CONFIG.contacts.phoneFormatted}
                     </a>
-                    <span className="block text-[11px] text-slate-500">Toll-free / Direct Dispatch line</span>
+                    <a
+                      href={SITE_CONFIG.contacts.alternatePhoneTel}
+                      className="block text-[#0E2442] hover:text-[#00A3C4] font-bold text-xs sm:text-sm transition-colors"
+                    >
+                      {SITE_CONFIG.contacts.alternatePhoneFormatted}
+                    </a>
                   </div>
                 </div>
 

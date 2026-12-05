@@ -1,4 +1,4 @@
-import { enquiryEmailLink } from '../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../config/site';
 import React, { useState } from 'react';
 import { 
   Building2, 
@@ -843,7 +843,7 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                     <Phone className="w-3.5 h-3.5 text-amber-600" /> Direct Cell: 9065296294
                   </div>
                   <div>
-                    Office: Preven Vila, Flat No. 34, New Khajoorbana, Patna 800006
+                    Office: {SITE_CONFIG.headquarters.fullFormatted}
                   </div>
                 </div>
               </form>
@@ -893,7 +893,7 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
             {/* Modal Footer Controls */}
             <div className="p-4 bg-[#061426] text-white flex flex-wrap items-center justify-between gap-3 text-xs border-t border-amber-500/20">
               <div className="text-slate-300">
-                <span className="text-amber-400 font-bold">Brentra Ventures:</span> Preven Vila, Flat 34, New Khajoorbana, Patna – 800006
+                <span className="text-amber-400 font-bold">Brentra Ventures:</span> {SITE_CONFIG.headquarters.fullFormatted}
               </div>
 
               <div className="flex items-center gap-2">

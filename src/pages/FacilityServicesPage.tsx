@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../config/site';
 import { API_BASE } from '../config/api';
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
@@ -746,7 +747,7 @@ export const FacilityServicesPage: React.FC<FacilityServicesPageProps> = ({ onOp
                   </a>
                 </div>
                 <div className="text-[11px] text-slate-500">
-                  Address: Preven Vila, Flat 34, New Khajoorbana, Patna, Bihar – 800006
+                  Address: {SITE_CONFIG.headquarters.fullFormatted}
                 </div>
               </div>
             </div>
