@@ -1,3 +1,4 @@
+import { enquiryEmailLink } from '../config/site';
 import React, { useState } from 'react';
 import { 
   Building2, 
@@ -67,8 +68,8 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
     setEnquirySubmitted(true);
   };
 
-  // WhatsApp quick quote URL
-  const generateWhatsAppUrl = () => {
+  // Email quick quote URL
+  const generateEnquiryEmailUrl = () => {
     const text = `*BRENTRA CONSTRUCTION ENQUIRY*\n` +
       `--------------------------------\n` +
       `*Name:* ${enqName || 'Prospective Client'}\n` +
@@ -78,7 +79,7 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
       `*Est. Base Budget:* ₹${(Number(enqArea) * BASE_RATE).toLocaleString('en-IN')}\n` +
       `*Type:* ${enqBuildingType}\n` +
       `*Notes:* ${enqRequirements || 'Need complete turnkey construction quotation'}`;
-    return `https://wa.me/919142144940?text=${encodeURIComponent(text)}`;
+    return enquiryEmailLink('Service enquiry', text);
   };
 
   // Verified Brand Partners from Pamphlet
@@ -167,7 +168,7 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                   className="px-4 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase tracking-wider border border-slate-300 transition-colors shadow-sm flex items-center gap-1.5"
                 >
                   <Phone className="w-4 h-4 text-amber-600" />
-                  <span>9065296294 / 9142144940</span>
+                  <span>9065296294</span>
                 </a>
               </div>
 
@@ -256,13 +257,13 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                       </button>
 
                       <a
-                        href={generateWhatsAppUrl()}
+                        href={generateEnquiryEmailUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
-                        <span>WhatsApp Connect</span>
+                        <span>Email the team</span>
                       </a>
                     </div>
                   </div>
@@ -635,7 +636,7 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                     href="tel:9065296294"
                     className="text-xs text-[#0A192F] hover:underline flex items-center justify-center gap-1.5 font-bold"
                   >
-                    <Phone className="w-3.5 h-3.5 text-amber-600" /> Helpline: 9065296294 / 9142144940
+                    <Phone className="w-3.5 h-3.5 text-amber-600" /> Helpline: 9065296294
                   </a>
                 </div>
 
@@ -717,15 +718,15 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
               <div className="p-8 text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h3 className="font-heading font-bold text-xl text-slate-900">Your message is ready</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">Open WhatsApp and send the prepared message to share your details with our team.</p>
+                <p className="text-xs text-slate-600 leading-relaxed">Open your email app and send the draft to share your details with our team.</p>
                 <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                   <a
-                    href={generateWhatsAppUrl()}
+                    href={generateEnquiryEmailUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md"
                   >
-                    <MessageSquare className="w-4 h-4" /> Open WhatsApp
+                    <MessageSquare className="w-4 h-4" /> Open email draft
                   </a>
                   <button
                     onClick={() => setEnquirySubmitted(false)}
@@ -833,13 +834,13 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                     className="w-full py-4 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <FileCheck2 className="w-4 h-4 text-amber-400" />
-                    <span>Prepare WhatsApp message</span>
+                    <span>Prepare email</span>
                   </button>
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-2 border-t border-slate-100">
                   <div className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-amber-600" /> Direct Cell: 9065296294 / +91 91421 44940
+                    <Phone className="w-3.5 h-3.5 text-amber-600" /> Direct Cell: 9065296294
                   </div>
                   <div>
                     Office: Preven Vila, Flat No. 34, New Khajoorbana, Patna 800006
@@ -906,13 +907,13 @@ export const RealtyPage: React.FC<RealtyPageProps> = ({ onOpenQuoteModal }) => {
                 </a>
 
                 <a
-                  href={generateWhatsAppUrl()}
+                  href={generateEnquiryEmailUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Inquire on WhatsApp</span>
+                  <span>Enquire by email</span>
                 </a>
 
                 <button

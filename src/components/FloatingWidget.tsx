@@ -1,3 +1,4 @@
+import { enquiryEmailLink } from '../config/site';
 import React, { useState, useEffect } from 'react';
 import { Phone, MessageSquare, CalendarClock, ArrowUp, X, Sparkles } from 'lucide-react';
 
@@ -57,16 +58,16 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({ onOpenQuoteModal
             <span className="sm:hidden">Quote</span>
           </button>
 
-          {/* Direct WhatsApp Instant Support */}
+          {/* Direct Email Instant Support */}
           <a
-            href="https://wa.me/919142144940?text=Hello%20Brentra%20Ventures,%20I%20am%20inquiring%20about%20your%20services."
+            href={enquiryEmailLink()}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-colors"
-            title="Chat on WhatsApp"
+            title="Email the team"
           >
             <MessageSquare className="w-4 h-4" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <span className="hidden sm:inline">Email</span>
           </a>
 
           {/* Direct Helpline Click-to-Call */}

@@ -20,7 +20,7 @@ export const PatnaHubPage: React.FC<PatnaHubPageProps> = ({ onOpenQuoteModal, sh
       location: 'Preven Vila, Flat Number 34, New Khajoorbana, Patna, Bihar – 800006',
       type: 'Executive Secretariat, Civil Architecture Studio, IT Development Lab',
       hours: 'Mon - Sun: 8:00 AM - 9:00 PM',
-      phone: '9065296294 / +91 91421 44940',
+      phone: '9065296294',
       badge: 'Principal Office'
     },
     {

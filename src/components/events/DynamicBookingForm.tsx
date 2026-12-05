@@ -310,13 +310,13 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
             {/* CTAs */}
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href={eventsService.generateWhatsAppUrl(submittedInquiry)}
+                href={eventsService.generateEnquiryEmailUrl(submittedInquiry)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Transmit to WhatsApp Desk</span>
+                <span>Email the events desk</span>
               </a>
 
               <button
@@ -526,7 +526,7 @@ export const DynamicBookingForm: React.FC<DynamicBookingFormProps> = ({
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-pink-600" /> WhatsApp Active Mobile Number *
+                      <Phone className="w-3.5 h-3.5 text-pink-600" /> Mobile Number *
                     </label>
                     <input
                       type="tel"

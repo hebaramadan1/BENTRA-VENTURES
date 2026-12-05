@@ -30,7 +30,7 @@ export const ENTERPRISES_DATA: EnterpriseCardData[] = [
   {
     id: 'events-hospitality',
     title: 'Events & Entertainment (Hospitality)',
-    description: 'Corporate Summits, Luxury Banquets, Mega Weddings & Acoustic Production.',
+    description: 'Event planning and coordination for corporate and private occasions.',
     link: '/events-hospitality',
     image: '/img-events.jpg',
   },
@@ -51,14 +51,14 @@ export const ENTERPRISES_DATA: EnterpriseCardData[] = [
   {
     id: 'manpower-staffing',
     title: 'Manpower & Workforce Solutions',
-    description: 'Skilled Engineering, Industrial Workforce, Security Staffing & Recruitment Support.',
+    description: 'Housekeeping staff for offices, residential properties and commercial facilities.',
     link: '/manpower-staffing',
     image: '/img-manpower.jpg',
   },
   {
     id: 'facility-maintenance',
     title: 'Facility Maintenance (RO, AC, Electrical, AMC)',
-    description: 'Building Maintenance, AC Jet Wash, Commercial RO Water Systems & Preventive AMC.',
+    description: 'Daily maintenance services and routine upkeep for buildings and facilities.',
     link: '/bentra-facility',
     image: '/img-facility.jpg',
     badge: '< 60 Mins Dispatch',

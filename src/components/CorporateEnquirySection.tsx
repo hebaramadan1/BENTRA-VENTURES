@@ -12,7 +12,7 @@ import {
   MessageSquare,
   ShieldCheck 
 } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../config/site';
 
 const VERTICAL_OPTIONS = [
   { id: 'it-digital', label: 'IT & Digital Solutions' },
@@ -89,7 +89,7 @@ export const CorporateEnquirySection: React.FC = () => {
       }
       setLeadRef(result.leadId);
     } catch {
-      setErrorMessage('Unable to connect. Please try again or contact us by phone or WhatsApp.');
+      setErrorMessage('Unable to connect. Please try again or contact us by phone or email.');
     } finally {
       setIsSubmitting(false);
     }
@@ -198,13 +198,13 @@ export const CorporateEnquirySection: React.FC = () => {
 
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                 <a
-                  href={SITE_CONFIG.contacts.whatsappLink}
+                  href={enquiryEmailLink()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Instant WhatsApp Service Desk</span>
+                  <span>Email the service desk</span>
                 </a>
               </div>
             </div>

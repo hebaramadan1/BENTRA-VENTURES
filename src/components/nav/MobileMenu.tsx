@@ -16,7 +16,7 @@ import {
   MapPin,
   Compass
 } from 'lucide-react';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../../config/site';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -233,13 +233,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQ
               <span>Call Us</span>
             </a>
             <a
-              href={SITE_CONFIG.contacts.whatsappLink}
+              href={enquiryEmailLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold flex items-center justify-center gap-1.5 shadow-xs"
             >
               <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-              <span>WhatsApp</span>
+              <span>Email</span>
             </a>
           </div>
         </div>

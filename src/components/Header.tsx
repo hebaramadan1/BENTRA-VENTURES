@@ -10,7 +10,7 @@ import {
   Compass,
   ArrowRight
 } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../config/site';
 import { MobileMenu } from './nav/MobileMenu';
 
 interface HeaderProps {
@@ -86,13 +86,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
             </a>
             <span className="text-slate-600">|</span>
             <a 
-              href={SITE_CONFIG.contacts.whatsappLink}
+              href={enquiryEmailLink()}
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
             >
               <MessageSquare className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
+              <span>Email</span>
             </a>
           </div>
 

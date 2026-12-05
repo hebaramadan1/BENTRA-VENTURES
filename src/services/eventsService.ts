@@ -1,3 +1,4 @@
+import { enquiryEmailLink } from '../config/site';
 import { API_BASE } from '../config/api';
 import { 
   EventItem, 
@@ -182,9 +183,9 @@ class EventsService {
   }
 
   /**
-   * Generate WhatsApp link with full booking parameters pre-filled
+   * Generate Email link with full booking parameters pre-filled
    */
-  generateWhatsAppUrl(inquiry: Partial<EventInquiry>, customNote?: string): string {
+  generateEnquiryEmailUrl(inquiry: Partial<EventInquiry>, customNote?: string): string {
     const lines = [
       `*BRENTRA LUXURY EVENTS & HOSPITALITY DESK*`,
       `---------------------------------------`,
@@ -198,8 +199,7 @@ class EventsService {
       `*Budget Bracket:* ${inquiry.budgetRange || 'Flexible'}`,
       `*Special Notes:* ${inquiry.specialRequests || customNote || 'Please provide date availability and architectural layout blueprints.'}`
     ];
-    const encoded = encodeURIComponent(lines.join('\n'));
-    return `https://wa.me/919065296294?text=${encoded}`;
+    return enquiryEmailLink('Event enquiry', lines.join('\n'));
   }
 }
 

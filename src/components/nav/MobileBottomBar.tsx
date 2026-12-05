@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, MessageSquare, Sparkles } from 'lucide-react';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../../config/site';
 
 interface MobileBottomBarProps {
   onOpenQuoteModal: (vertical?: string) => void;
@@ -22,13 +22,13 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenQuoteMod
         </a>
 
         <a
-          href={SITE_CONFIG.contacts.whatsappLink}
+          href={enquiryEmailLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 hover:bg-emerald-100 active:scale-95 transition-all"
         >
           <MessageSquare className="w-4 h-4 text-emerald-600 mb-0.5" />
-          <span className="text-[11px] font-bold tracking-tight">WhatsApp</span>
+          <span className="text-[11px] font-bold tracking-tight">Email</span>
         </a>
 
         <button

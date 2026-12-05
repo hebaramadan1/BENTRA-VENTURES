@@ -16,7 +16,7 @@ import {
   AlertCircle,
   MessageSquare
 } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, enquiryEmailLink } from '../config/site';
 
 interface QuoteModalProps {
   onClose: () => void;
@@ -167,12 +167,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                 <a
-                  href={`https://wa.me/919142144940?text=Hello%20Brentra%20Ventures%2C%20I%20have%20submitted%20consultation%20request%20${leadRef}%20for%20${selectedVertical}.`}
+                  href={enquiryEmailLink('Consultation follow-up', `Reference: ${leadRef}
+Service: ${selectedVertical}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4" /> Message Desk on WhatsApp
+                  <MessageSquare className="w-4 h-4" /> Email the desk
                 </a>
                 <button
                   onClick={closeDialog}
@@ -197,8 +198,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                         {SITE_CONFIG.contacts.phoneFormatted}
                       </a>{' '}
                       or{' '}
-                      <a href={SITE_CONFIG.contacts.whatsappLink} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-                        WhatsApp Helpdesk
+                      <a href={enquiryEmailLink()} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                        Email the helpdesk
                       </a>.
                     </p>
                   </div>

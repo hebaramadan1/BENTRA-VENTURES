@@ -136,8 +136,6 @@ export const SITE_CONFIG = {
     phone: '+91 90652 96294',
     phoneFormatted: '+91 90652 96294',
     phoneTel: 'tel:+919065296294',
-    whatsapp: '+91 91421 44940',
-    whatsappLink: 'https://wa.me/919142144940?text=Hello%20Brentra%20Ventures%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.',
     email: 'contact@brentraventures.com',
     careersEmail: 'careers@brentraventures.com',
     supportEmail: 'support@brentraventures.com'
@@ -183,3 +181,7 @@ export const SITE_CONFIG = {
   ]
 };
 
+
+export function enquiryEmailLink(subject = 'Brentra Ventures enquiry', body = '') {
+  return `mailto:${SITE_CONFIG.contacts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

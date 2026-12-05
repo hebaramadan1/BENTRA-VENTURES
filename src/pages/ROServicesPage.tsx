@@ -1,3 +1,4 @@
+import { enquiryEmailLink } from '../config/site';
 import React, { useState } from 'react';
 import { 
   Droplets, 
@@ -122,7 +123,7 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
     setBookingSubmitted(true);
   };
 
-  const generateWhatsAppUrl = () => {
+  const generateEnquiryEmailUrl = () => {
     const text = `*BRENTRA RO SERVICE / AMC BOOKING*\n` +
       `--------------------------------\n` +
       `*Customer Name:* ${customerName || 'Customer'}\n` +
@@ -132,7 +133,7 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
       `*Service Required:* ${serviceType}\n` +
       `*Selected Plan:* ${selectedPlan}\n` +
       `*Notes:* ${bookingNotes || 'Please send a technician for inspection/AMC booking.'}`;
-    return `https://wa.me/919142144940?text=${encodeURIComponent(text)}`;
+    return enquiryEmailLink('Service enquiry', text);
   };
 
   return (
@@ -413,22 +414,22 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
               Book RO Purifier Service or AMC
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mb-8">
-              Submit your address and purifier brand below. For immediate doorstep assistance, use our 1-click WhatsApp booking.
+              Submit your address and purifier brand below. For immediate doorstep assistance, use our booking enquiry by email.
             </p>
 
             {bookingSubmitted ? (
               <div className="p-8 text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-2xl max-w-md mx-auto">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h3 className="font-heading font-bold text-xl text-slate-900">Your message is ready</h3>
-                <p className="text-xs text-slate-600">Open WhatsApp and send the prepared message to share your details with our team.</p>
+                <p className="text-xs text-slate-600">Open your email app and send the draft to share your details with our team.</p>
                 <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                   <a
-                    href={generateWhatsAppUrl()}
+                    href={generateEnquiryEmailUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
                   >
-                    <MessageSquare className="w-4 h-4" /> Open WhatsApp
+                    <MessageSquare className="w-4 h-4" /> Open email draft
                   </a>
                   <button
                     onClick={() => setBookingSubmitted(false)}
@@ -541,22 +542,22 @@ export const ROServicesPage: React.FC<ROServicesPageProps> = ({ onOpenQuoteModal
                     className="flex-1 py-3.5 rounded-xl bg-[#0A192F] hover:bg-[#1E3E62] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <FileCheck2 className="w-4 h-4 text-cyan-400" />
-                    <span>Prepare WhatsApp message</span>
+                    <span>Prepare email</span>
                   </button>
 
                   <a
-                    href={generateWhatsAppUrl()}
+                    href={generateEnquiryEmailUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors flex items-center justify-center gap-2"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    <span>Quick WhatsApp Booking</span>
+                    <span>Email a booking enquiry</span>
                   </a>
                 </div>
 
                 <div className="text-center text-[11px] text-slate-500 pt-1">
-                  Urgent technician helpline: <a href="tel:9065296294" className="font-bold text-slate-800 hover:underline">9065296294</a> / <a href="tel:+919142144940" className="font-bold text-slate-800 hover:underline">+91 91421 44940</a>
+                  Urgent technician helpline: <a href="tel:9065296294" className="font-bold text-slate-800 hover:underline">9065296294</a>
                 </div>
 
               </form>

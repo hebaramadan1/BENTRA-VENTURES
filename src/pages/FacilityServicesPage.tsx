@@ -744,9 +744,6 @@ export const FacilityServicesPage: React.FC<FacilityServicesPageProps> = ({ onOp
                   <a href="tel:+919065296294" className="font-bold text-[#0788FF] hover:underline flex items-center gap-1">
                     <Phone className="w-3.5 h-3.5" /> 9065296294
                   </a>
-                  <a href="tel:+919142144940" className="font-bold text-[#0788FF] hover:underline flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5" /> +91 91421 44940
-                  </a>
                 </div>
                 <div className="text-[11px] text-slate-500">
                   Address: Preven Vila, Flat 34, New Khajoorbana, Patna, Bihar – 800006
