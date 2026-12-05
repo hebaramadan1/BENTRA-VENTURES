@@ -1,8 +1,8 @@
 const directors = [
-  { name: 'ER Md Basit Perwaiz', role: 'Managing Director', initials: 'BP' },
-  { name: 'Shivam', role: 'Finance & Administration Director', initials: 'S' },
-  { name: 'Piyush Singh', role: 'Business Development Director', initials: 'PS' },
-  { name: 'MD Rameez Ahmad', role: 'Technology & Operations Director', initials: 'RA' }
+  { role: 'Managing Director', names: ['ER Md Basit Perwaiz'] },
+  { role: 'Finance & Administration Director', names: ['Shivam'] },
+  { role: 'Business Development Director', names: ['Piyush Singh'] },
+  { role: 'Technology & Operations Directors', names: ['MD Rameez Ahmad', 'Arnab Sarkar', 'Heba Ramadan'] }
 ];
 
 export function DirectorsQuad() {
@@ -17,13 +17,12 @@ export function DirectorsQuad() {
           Board of Directors
         </h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {directors.map(({ name, role, initials }) => (
+          {directors.map(({ role, names }) => (
             <li key={role} className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-              <span aria-hidden="true" className="mb-5 grid size-12 place-items-center rounded-xl bg-[#0A192F] font-semibold text-white">
-                {initials}
-              </span>
-              <h3 className="font-heading text-lg font-bold text-[#0A192F]">{name}</h3>
-              <p className="mt-1 text-sm text-slate-600">{role}</p>
+              <h3 className="font-heading text-lg font-bold text-[#0A192F]">{role}</h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
+                {names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
             </li>
           ))}
         </ul>
