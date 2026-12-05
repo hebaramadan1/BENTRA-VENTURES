@@ -187,3 +187,20 @@ export const SITE_CONFIG = {
 export function enquiryEmailLink(subject = 'Brentra Ventures enquiry', body = '') {
   return `mailto:${SITE_CONFIG.contacts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+export const WHATSAPP_CONTACTS = {
+  management: { label: 'Management & other services', number: '919065296294' },
+  manpower: { label: 'Manpower & housekeeping', number: '919142144940' },
+  it: { label: 'IT services', number: '917004277962' }
+} as const;
+
+export function whatsappLink(sector: keyof typeof WHATSAPP_CONTACTS) {
+  const { number } = WHATSAPP_CONTACTS[sector];
+  return `https://wa.me/${number}`;
+}
+
+export function whatsappLinkForPage(pathname: string) {
+  if (pathname.startsWith('/manpower-staffing')) return whatsappLink('manpower');
+  if (pathname.startsWith('/it-digital')) return whatsappLink('it');
+  return whatsappLink('management');
+}

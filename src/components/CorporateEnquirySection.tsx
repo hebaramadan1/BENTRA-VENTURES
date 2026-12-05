@@ -12,7 +12,7 @@ import {
   MessageSquare,
   ShieldCheck 
 } from 'lucide-react';
-import { SITE_CONFIG, enquiryEmailLink } from '../config/site';
+import { SITE_CONFIG, WHATSAPP_CONTACTS, whatsappLink } from '../config/site';
 
 const VERTICAL_OPTIONS = [
   { id: 'it-digital', label: 'IT & Digital Solutions' },
@@ -201,16 +201,20 @@ export const CorporateEnquirySection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <a
-                  href={enquiryEmailLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Email the service desk</span>
-                </a>
+              <div className="space-y-2 border-t border-slate-100 pt-3">
+                <p className="text-xs font-semibold text-slate-900">WhatsApp by department</p>
+                {(Object.keys(WHATSAPP_CONTACTS) as (keyof typeof WHATSAPP_CONTACTS)[]).map((sector) => (
+                  <a
+                    key={sector}
+                    href={whatsappLink(sector)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                  >
+                    <MessageSquare aria-hidden="true" className="size-4" />
+                    {WHATSAPP_CONTACTS[sector].label}
+                  </a>
+                ))}
               </div>
             </div>
 

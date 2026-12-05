@@ -1,4 +1,5 @@
-import { enquiryEmailLink } from '../config/site';
+import { useLocation } from 'react-router-dom';
+import { whatsappLinkForPage } from '../config/site';
 import React, { useState, useEffect } from 'react';
 import { Phone, MessageSquare, CalendarClock, ArrowUp, X, Sparkles } from 'lucide-react';
 
@@ -7,6 +8,7 @@ interface FloatingWidgetProps {
 }
 
 export const FloatingWidget: React.FC<FloatingWidgetProps> = ({ onOpenQuoteModal }) => {
+  const { pathname } = useLocation();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -58,16 +60,16 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({ onOpenQuoteModal
             <span className="sm:hidden">Quote</span>
           </button>
 
-          {/* Direct Email Instant Support */}
+          {/* WhatsApp contact for the current service */}
           <a
-            href={enquiryEmailLink()}
+            href={whatsappLinkForPage(pathname)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-colors"
-            title="Email the team"
+            title="Chat on WhatsApp"
           >
             <MessageSquare className="w-4 h-4" />
-            <span className="hidden sm:inline">Email</span>
+            <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
           {/* Direct Helpline Click-to-Call */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   X, 
   ChevronDown, 
@@ -16,7 +16,7 @@ import {
   MapPin,
   Compass
 } from 'lucide-react';
-import { SITE_CONFIG, enquiryEmailLink } from '../../config/site';
+import { SITE_CONFIG, whatsappLinkForPage } from '../../config/site';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -25,6 +25,7 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQuoteModal }) => {
+  const { pathname } = useLocation();
   const [openCompany, setOpenCompany] = useState(false);
   const [openVerticals, setOpenVerticals] = useState(false);
 
@@ -233,13 +234,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQ
               <span>Call Us</span>
             </a>
             <a
-              href={enquiryEmailLink()}
+              href={whatsappLinkForPage(pathname)}
               target="_blank"
               rel="noopener noreferrer"
               className="py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold flex items-center justify-center gap-1.5 shadow-xs"
             >
               <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Email</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
