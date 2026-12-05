@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import pg from 'pg';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
@@ -16,8 +16,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const OTP_SALT = process.env.OTP_SALT || 'brentra_patna_secure_salt_2026';
-const ADMIN_API_KEY = process.env.ADMIN_API_KEY || 'brentra_admin_secret_2026_patna';
+const isVercel = process.env.VERCEL === '1';
+const OTP_SALT = process.env.OTP_SALT || (isVercel ? '' : 'brentra_patna_secure_salt_2026');
+const ADMIN_API_KEY = process.env.ADMIN_API_KEY || (isVercel ? '' : 'brentra_admin_secret_2026_patna');
 
 // Database Pool Configuration
 const dbConfig = process.env.DATABASE_URL
@@ -59,6 +60,12 @@ const defaultOrigins = [
   'http://127.0.0.1:5173',
   'http://127.0.0.1:5174'
 ];
+
+if (isVercel) {
+  for (const host of [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]) {
+    if (host) allowedOrigins.push(`https://${host}`);
+  }
+}
 
 app.use(cors({
   origin: (origin, callback) => {
@@ -370,7 +377,10 @@ app.post('/api/bookings', async (req, res) => {
     const totalAmount = Math.max(0, subtotal + serviceFee - discount);
 
     // 3. Generate Secure 4-Digit OTP and Keyed Hash (S-7 / Safe Baseline)
-    const plainOtp = Math.floor(1000 + Math.random() * 9000).toString();
+    if (!OTP_SALT) {
+      return res.status(503).json({ success: false, error: 'Booking verification is temporarily unavailable.' });
+    }
+    const plainOtp = crypto.randomInt(1000, 10000).toString();
     const otpHash = hashOtp(plainOtp);
 
     // 4. Generate Booking ID
@@ -1106,6 +1116,9 @@ app.post('/api/admin/bookings/:id/status', requireAdmin, async (req, res) => {
 });
 
 app.post('/api/admin/bookings/:id/verify-otp', requireAdmin, async (req, res) => {
+  if (!OTP_SALT) {
+    return res.status(503).json({ success: false, error: 'Booking verification is temporarily unavailable.' });
+  }
   const { id } = req.params;
   const { otp } = req.body;
 
@@ -1180,6 +1193,10 @@ app.post('/api/admin/bookings/:id/verify-otp', requireAdmin, async (req, res) =>
 // --------------------------------------------------------------------
 // 8. STATIC ASSETS & SPA ROUTING
 // --------------------------------------------------------------------
+app.use('/api', (_req, res) => {
+  res.status(404).json({ success: false, error: 'API endpoint not found.' });
+});
+
 app.use(express.static(path.join(__dirname, 'dist')));
 
 app.use((req, res) => {
@@ -1204,6 +1221,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Brentra Ventures Enterprise Backend listening on port ${PORT}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Brentra Ventures API listening on port ${PORT}`);
+  });
+}
+
+export default app;
